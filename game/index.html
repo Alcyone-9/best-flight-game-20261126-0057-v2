@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyline Ridge II: Archipelago Courier</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4 L28 24 L16 19 L4 24 Z' fill='%23e8590c'/%3E%3C/svg%3E">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1520; font-family: monospace, sans-serif; }
+  #scene, #hud { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #hud { pointer-events: none; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(6, 14, 24, 0.55); z-index: 10; }
+  .overlay.hidden { display: none; }
+  .panel { background: rgba(10, 22, 36, 0.92); border: 2px solid #2b6cb0; border-radius: 12px; padding: 28px 32px; max-width: 780px; width: 92%; color: #eaf4ff; box-shadow: 0 12px 48px rgba(0,0,0,0.6); }
+  .panel h1 { margin: 0 0 4px; font-size: 30px; color: #ffd75e; letter-spacing: 1px; }
+  .panel h2 { margin: 0 0 14px; font-size: 20px; color: #7fd0ff; }
+  .panel p { margin: 6px 0 16px; font-size: 14px; line-height: 1.5; color: #cfe6ff; }
+  .missions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .mission-card { background: #12324e; border: 2px solid #2b6cb0; border-radius: 10px; padding: 12px 14px; text-align: left; color: #eaf4ff; cursor: pointer; font-family: monospace, sans-serif; }
+  .mission-card:hover, .mission-card:focus { border-color: #ffd75e; background: #184060; outline: none; }
+  .mission-card b { display: block; font-size: 17px; color: #ffd75e; }
+  .mission-card i { display: block; font-size: 12px; color: #7fd0ff; margin: 3px 0 6px; font-style: normal; }
+  .mission-card span { display: block; font-size: 12px; line-height: 1.45; color: #cfe6ff; }
+  .mission-card em { display: block; margin-top: 8px; font-size: 12px; color: #9fd6a8; font-style: normal; }
+  .controls { font-size: 12px; line-height: 1.7; color: #9fc3e0; border-top: 1px solid #2b6cb0; padding-top: 10px; }
+  .row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 15px; }
+  .row.total { font-size: 22px; color: #ffd75e; border-bottom: none; margin-top: 6px; }
+  .fail { margin-top: 12px; color: #ff8888; font-size: 15px; }
+  .btn { background: #e8590c; color: #fff; border: none; border-radius: 8px; padding: 11px 20px; font-size: 15px; font-family: monospace, sans-serif; cursor: pointer; margin: 14px 8px 0 0; }
+  .btn.secondary { background: #2b6cb0; }
+  .btn:hover { filter: brightness(1.15); }
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="Skyline Ridge II: fly the courier plane over the archipelago"></canvas>
+<canvas id="hud"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+
+<div id="title" class="overlay">
+  <div class="panel">
+    <h1>SKYLINE RIDGE II</h1>
+    <h2>Archipelago Courier</h2>
+    <p>Fly the mail plane across a living archipelago — sand beaches, forest, a carved canyon, two outlying islands and one home runway. Mind your throttle, your fuel and the stall: the ridge does not forgive a lazy pilot.</p>
+    <div id="mission-list" class="missions"></div>
+    <div class="controls">
+      <b>Controls:</b> W/S throttle &nbsp;•&nbsp; Arrow keys pitch / roll &nbsp;•&nbsp; A/D or Q/E rudder &nbsp;•&nbsp; hold mouse to steer (V toggles) &nbsp;•&nbsp; C camera &nbsp;•&nbsp; M mute &nbsp;•&nbsp; P pause &nbsp;•&nbsp; R restart<br>
+      Stall speed 24 m/s — below it the nose drops and no amount of pull saves you. Land smooth on the runway: low vertical speed, lined up with the strip.
+    </div>
+  </div>
+</div>
+
+<div id="results" class="overlay hidden">
+  <div class="panel">
+    <h2 id="results-title">Misi Selesai!</h2>
+    <div id="results-body"></div>
+    <button id="results-restart" class="btn">Terbang lagi (R)</button>
+    <button id="results-menu" class="btn secondary">Menu utama</button>
+  </div>
+</div>
+
+<div id="crash" class="overlay hidden">
+  <div class="panel">
+    <h2>Pesawat Jatuh</h2>
+    <p id="crash-cause" style="color:#ff8888;font-size:18px;"></p>
+    <div id="crash-body"></div>
+    <button id="crash-restart" class="btn">Coba lagi (R)</button>
+    <button id="crash-menu" class="btn secondary">Menu utama</button>
+  </div>
+</div>
+
+<div id="pause" class="overlay hidden">
+  <div class="panel">
+    <h2>Paused</h2>
+    <p>Istirahat sejenak — langit menunggu.</p>
+    <button id="pause-resume" class="btn">Lanjutkan (P)</button>
+    <button id="pause-restart" class="btn secondary">Restart misi (R)</button>
+  </div>
+</div>
+
+<script src="./vendor/three.min.js"></script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
